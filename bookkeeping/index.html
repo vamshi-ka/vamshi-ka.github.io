@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>AI bookkeeping pipeline · Vamshi Kodipaka</title>
+<meta name="description" content="Month-end bookkeeping cut from 3 hours to 30 minutes per client, with 97.9% correct categorisation and operator approval on every entry.">
+<meta property="og:title" content="AI bookkeeping pipeline · Vamshi Kodipaka">
+<meta property="og:description" content="Month-end bookkeeping cut from 3 hours to 30 minutes per client, with 97.9% correct categorisation and operator approval on every entry.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vamshi-ka.github.io/bookkeeping/">
+<link rel="canonical" href="https://vamshi-ka.github.io/bookkeeping/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="/">Vamshi Kodipaka</a>
+  <a class="l on" href="/bookkeeping/">Bookkeeping</a>
+  <a class="l" href="/chargebacks/">Chargebacks</a>
+  <a class="l" href="/sku-generator/">SKU Generator</a>
+  <a class="l" href="/warehouse/">Warehouse</a>
+</div></nav>
+<main><section class="case">
+  <div class="band red"><div class="wrap">
+    <div class="client">IMC Outsourcing Solutions · Finance operations · 2026</div>
+    <h1>AI bookkeeping pipeline</h1>
+    <p class="sum">An accounting outsourcing firm spent about three hours on each client's month-end bookkeeping, turning bank-statement PDFs into ledger entries. Now AI does the extraction and categorisation, and operators approve every entry.</p>
+    <div class="ba">
+      <div class="pane b">
+        <div class="tag"><span>Before</span><span>per client, per month</span></div>
+        <div class="fig">3 hours</div>
+        <div class="ill">
+          <div class="win"><div class="bar">statement.pdf</div><div class="body">Each transaction read off the PDF, keyed into Zoho Books and assigned a ledger account by hand.</div></div>
+        </div>
+        <div><p class="cap">Manual entry, row by row.</p><div class="tb"><i style="width:100%"></i></div></div>
+      </div>
+      <div class="pane a">
+        <div class="tag"><span>After</span><span>6x faster</span></div>
+        <div class="fig">30 minutes</div>
+        <div class="ill">
+          <div class="rows">
+            <div><span>Extracted from PDF</span><span class="ok">done</span></div>
+            <div><span>Categorised to ledger accounts</span><span class="ok">97.9% correct</span></div>
+            <div><span>Validated</span><span class="ok">done</span></div>
+            <div><span>Operator approval</span><span>every entry</span></div>
+          </div>
+        </div>
+        <div><p class="cap">The operator reviews and approves; the ledger write is automatic.</p><div class="tb"><i style="width:16.7%"></i></div></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>The system</h2>
+    <div class="stations">
+      <div class="st"><b>Statement PDF</b><span>Uploaded per client, isolated storage</span></div>
+      <div class="st"><b>AI extraction</b><span>Transactions pulled into structured rows</span></div>
+      <div class="st"><b>Categorisation</b><span>Mapped to the client's ledger accounts</span></div>
+      <div class="st"><b>Validation</b><span>Checks before anything reaches review</span></div>
+      <div class="st h"><b>Operator approval</b><span>Every ledger write needs sign-off</span></div>
+      <div class="st"><b>Zoho Books</b><span>Validated entries written, with an audit log</span></div>
+    </div>
+    <p class="key"><i></i>Human checkpoint</p>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap cols">
+    <div><h3>How I worked with the team</h3><ul class="pts">
+      <li>Scoped the workflow and its pain points with the firm's operators before writing code.</li>
+      <li>Built guardrails so every ledger write needs operator approval, keeping accountability for the books in their hands.</li>
+    </ul></div>
+    <div><h3>Built to run in production</h3><ul class="pts">
+      <li>Running on AWS with per-client cost caps.</li>
+      <li>Audit logs and strict data isolation between clients.</li>
+      <li>97.9% correct categorisation.</li>
+    </ul></div>
+  </div></div>
+  <div class="band" style="background:var(--panel)"><div class="wrap">
+    <h2>Results</h2>
+    <div class="res">
+      <div><b>6x faster</b><span>month-end bookkeeping, 3 hours to 30 minutes per client</span></div>
+      <div><b>97.9%</b><span>correct categorisation</span></div>
+      <div><b>Every entry</b><span>approved by an operator before it reaches the ledger</span></div>
+    </div>
+    <p class="key" style="margin-top:20px">Stack: Python, FastAPI, Postgres, LLM structured extraction, AWS, Zoho Books API</p>
+  </div></div>
+  <div class="band"><div class="wrap pager"><a href="/">← All case studies</a><a href="/chargebacks/">Next: Chargeback dispute automation →</a></div></div>
+</section></main>
+<footer class="band"><div class="wrap">
+  <span>Vamshi Kodipaka · Forward Deployed Engineer · Bengaluru</span>
+  <span><a href="mailto:vamshi.kodipaka01@gmail.com">vamshi.kodipaka01@gmail.com</a> · <a href="https://github.com/vamshi-ka">GitHub</a></span>
+</div></footer>
+</body>
+</html>
