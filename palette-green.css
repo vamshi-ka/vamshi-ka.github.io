@@ -1,0 +1,18 @@
+/* Areca: lime green and aubergine */
+:root{
+  --field:#c3d94e;
+  --onfield:#2b1230;
+  --fabric2:#7f9a1e;
+  --accent-light:#7a2a82;
+  --accent-dark:#c3d94e;
+  --bg-light:#fcfdf5;
+  --bg-dark:#1b0c1f;
+  --ink-light:#2b1230;
+  --ink-dark:#f2ecf3;
+  --soft-light:#65536a;
+  --soft-dark:#b9a8be;
+  --line-light:#e2e5d0;
+  --line-dark:#3d2743;
+  --panel-light:#f3f6e2;
+  --panel-dark:#271430;
+}

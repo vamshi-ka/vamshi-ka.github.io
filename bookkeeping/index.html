@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <title>AI bookkeeping pipeline · Vamshi Kodipaka</title>
-<meta name="description" content="Month-end bookkeeping cut from 3 hours to 30 minutes per client, with 97.9% correct categorisation and operator approval on every entry.">
+<meta name="description" content="Month-end bookkeeping cut from 3 hours to 30 minutes per client, with operator approval on every entry. The story of what was built and why.">
 <meta property="og:title" content="AI bookkeeping pipeline · Vamshi Kodipaka">
-<meta property="og:description" content="Month-end bookkeeping cut from 3 hours to 30 minutes per client, with 97.9% correct categorisation and operator approval on every entry.">
+<meta property="og:description" content="Month-end bookkeeping cut from 3 hours to 30 minutes per client, with operator approval on every entry. The story of what was built and why.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamshi-ka.github.io/bookkeeping/">
 <link rel="canonical" href="https://vamshi-ka.github.io/bookkeeping/">
@@ -18,16 +18,20 @@
 <body>
 <nav><div class="wrap">
   <a class="me" href="/">Vamshi Kodipaka</a>
-  <a class="l on" href="/bookkeeping/">Bookkeeping</a>
-  <a class="l" href="/chargebacks/">Chargebacks</a>
-  <a class="l" href="/sku-generator/">SKU Generator</a>
-  <a class="l" href="/warehouse/">Warehouse</a>
+  <button type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a class="l on" href="/bookkeeping/" aria-current="page">Bookkeeping</a>
+    <a class="l" href="/chargebacks/">Chargebacks</a>
+    <a class="l" href="/sku-generator/">SKU Generator</a>
+    <a class="l" href="/warehouse/">Warehouse</a>
+    <a class="l" href="/shopping-assistant/">Shopping Assistant</a>
+  </div>
 </div></nav>
 <main><section class="case">
-  <div class="band red"><div class="wrap">
+  <div class="band field"><div class="wrap">
     <div class="client">IMC Outsourcing Solutions · Finance operations · 2026</div>
-    <h1>AI bookkeeping pipeline</h1>
-    <p class="sum">An accounting outsourcing firm spent about three hours on each client's month-end bookkeeping, turning bank-statement PDFs into ledger entries. Now AI does the extraction and categorisation, and operators approve every entry.</p>
+    <div class="h1row"><h1>AI bookkeeping pipeline</h1><a class="tryit" href="#try">Try it ↓</a></div>
+    <p class="sum">An accounting outsourcing firm spent about three hours on each client's month-end bookkeeping, turning bank-statement PDFs into ledger entries. Now AI does the extraction, categorisation and reconciliation, and operators approve every entry.</p>
     <div class="ba">
       <div class="pane b">
         <div class="tag"><span>Before</span><span>per client, per month</span></div>
@@ -43,8 +47,9 @@
         <div class="ill">
           <div class="rows">
             <div><span>Extracted from PDF</span><span class="ok">done</span></div>
-            <div><span>Categorised to ledger accounts</span><span class="ok">97.9% correct</span></div>
             <div><span>Validated</span><span class="ok">done</span></div>
+            <div><span>Categorised to ledger accounts</span><span class="ok">suggested</span></div>
+            <div><span>Reconciled with bills and invoices</span><span class="ok">matched</span></div>
             <div><span>Operator approval</span><span>every entry</span></div>
           </div>
         </div>
@@ -52,43 +57,164 @@
       </div>
     </div>
   </div></div>
-  <div class="band"><div class="wrap">
-    <h2>The system</h2>
+  <div class="band" id="try"><div class="wrap">
+    <h2>Try it</h2>
+    <p class="lead">A working miniature of the tool with made-up data. Follow the highlighted button.</p>
+    <div class="demo" id="demo-bk">
+      <div class="d-top"><span class="d-n"></span><p class="d-say"></p><button type="button" data-restart>Start again</button></div>
+      <div class="d-app d-bk">
+        <div class="d-pane">
+          <div data-s="0" data-e="2">
+            <p class="d-h"><span>statement-jun.pdf</span></p>
+            <div class="d-pdf"><div class="bank"><div><b>HARBOURLINE BANK</b><span>Business Current Account</span></div><div class="r"><span>Statement of account</span><span>1 Jun to 30 Jun 2026 · Page 1 of 3</span></div></div>
+              <div class="holder"><span>MERIDIAN TRADING PTE LTD</span><span>Account no. ···· 4471 · SGD</span></div><table>
+              <tr><th>Date</th><th>Description</th><th class="r">Amount</th><th class="r">Balance</th></tr>
+              <tr><td></td><td>OPENING BALANCE</td><td></td><td class="r">48,200.15</td></tr>
+              <tr><td>01 Jun</td><td>NORTHWIND LOGISTICS</td><td class="r">+12,500.00</td><td class="r">60,700.15</td></tr>
+              <tr><td>01 Jun</td><td>GIRO TAX OFFICE GST</td><td class="r">-3,890.40</td><td class="r">56,809.75</td></tr>
+              <tr><td>02 Jun</td><td>SALARY PAYROLL JUNE</td><td class="r">-24,155.00</td><td class="r">32,654.75</td></tr>
+              <tr><td>03 Jun</td><td>CARD SETTLEMENT</td><td class="r">+862.75</td><td class="r">33,517.50</td></tr>
+              <tr><td>04 Jun</td><td>TT HUALIAN ELECTRONICS</td><td class="r">-19,043.18</td><td class="r">14,474.32</td></tr>
+              <tr><td>05 Jun</td><td>CITY UTILITIES</td><td class="r">-412.60</td><td class="r">14,061.72</td></tr>
+            </table></div>
+            <p class="d-hint">The bank's PDF is always right. The question is whether the AI extracted it correctly.</p>
+            <p class="d-hint" data-s="1" data-e="1"><b>This is the rare case.</b> Usually the AI sees the failed check and corrects itself before anyone looks. When it can't, it shows the operator the exact row.</p>
+            <div class="d-row" data-s="0" data-e="0"><button type="button" class="d-btn x-extract">Extract with AI</button></div>
+          </div>
+          <div data-s="3">
+            <p class="d-h"><span>Why this account</span></p>
+            <div class="d-ev" id="bk-ev"></div>
+            <div class="d-row" data-s="4" data-e="4"><button type="button" class="d-btn x-pick">Book to Purchases</button><button type="button" class="d-btn" disabled>Equipment</button></div>
+            <p class="d-hint">Click any row to see the evidence behind it.</p>
+          </div>
+        </div>
+        <div class="d-pane">
+          <p class="d-h"><span>What the AI extracted</span>
+            <span class="pill soft" data-s="0" data-e="0">Nothing extracted yet</span>
+            <span class="pill warn" data-s="1" data-e="1">Doesn't tie · 1 row to check</span>
+            <span class="pill tiep" data-s="2" data-e="5">Balanced · all 6 rows tie</span>
+            <span class="pill ok" data-s="6">6 posted to Zoho Books</span></p>
+          <table class="d-t" data-s="1">
+            <tr><th>Date</th><th>Description</th><th class="r">Amount</th><th class="r">Balance</th><th data-s="1" data-e="2">Row check: previous balance ± amount</th><th data-s="3">Account</th><th data-s="3"></th></tr>
+            <tr class="x-r tie" data-r="0" tabindex="0"><td>01 Jun</td><td>Northwind Logistics</td><td class="r">+12,500.00</td><td class="r">60,700.15</td><td class="chk" data-s="1" data-e="2"><span class="pill tiep">✓ ties</span><small>48,200.15 + 12,500.00 = 60,700.15</small></td><td data-s="3">Sales</td><td data-s="3"><span class="pill soft" data-s="3" data-e="5">Suggested</span><span class="pill ok" data-s="6">Posted</span></td></tr>
+            <tr class="x-r tie" data-r="1" tabindex="0"><td>01 Jun</td><td>GIRO Tax Office GST</td><td class="r">−3,890.40</td><td class="r">56,809.75</td><td class="chk" data-s="1" data-e="2"><span class="pill tiep">✓ ties</span><small>60,700.15 − 3,890.40 = 56,809.75</small></td><td data-s="3">GST Payable</td><td data-s="3"><span class="pill soft" data-s="3" data-e="5">Suggested</span><span class="pill ok" data-s="6">Posted</span></td></tr>
+            <tr class="x-r tie" data-r="2" tabindex="0"><td>02 Jun</td><td>Salary Payroll June</td><td class="r">−24,155.00</td><td class="r">32,654.75</td><td class="chk" data-s="1" data-e="2"><span class="pill tiep">✓ ties</span><small>56,809.75 − 24,155.00 = 32,654.75</small></td><td data-s="3">Salaries</td><td data-s="3"><span class="pill soft" data-s="3" data-e="5">Suggested</span><span class="pill ok" data-s="6">Posted</span></td></tr>
+            <tr class="x-r tie" data-r="3" tabindex="0"><td>03 Jun</td><td>Card Settlement</td><td class="r">+862.75</td><td class="r">33,517.50</td><td class="chk" data-s="1" data-e="2"><span class="pill tiep">✓ ties</span><small>32,654.75 + 862.75 = 33,517.50</small></td><td data-s="3">Sales</td><td data-s="3"><span class="pill soft" data-s="3" data-e="5">Suggested</span><span class="pill ok" data-s="6">Posted</span></td></tr>
+            <tr class="x-r x-row" data-r="4" tabindex="0"><td>04 Jun</td><td>TT Hualian Electronics</td><td class="r"><span class="amt x-amt" data-s="1" data-e="1" tabindex="0">−19,073.18</span><span data-s="2">−19,043.18</span></td><td class="r">14,474.32</td>
+              <td class="chk" data-s="1" data-e="2"><span data-s="1" data-e="1"><span class="pill warn">✗ doesn't tie</span><small>33,517.50 − 19,073.18 = 14,444.32, not 14,474.32</small></span><span data-s="2"><span class="pill tiep">✓ ties</span><small>33,517.50 − 19,043.18 = 14,474.32</small></span></td>
+              <td data-s="3"><span data-s="3" data-e="4">Purchases?</span><span data-s="5">Purchases</span></td>
+              <td data-s="3"><span class="pill warn" data-s="3" data-e="4">Needs review</span><span class="pill soft" data-s="5" data-e="5">Reviewed</span><span class="pill ok" data-s="6">Posted</span></td></tr>
+            <tr class="x-r tie" data-r="5" tabindex="0"><td>05 Jun</td><td>City Utilities</td><td class="r">−412.60</td><td class="r">14,061.72</td><td class="chk" data-s="1" data-e="2"><span class="pill tiep">✓ ties</span><small>14,474.32 − 412.60 = 14,061.72</small></td><td data-s="3">Utilities</td><td data-s="3"><span class="pill soft" data-s="3" data-e="5">Suggested</span><span class="pill ok" data-s="6">Posted</span></td></tr>
+          </table>
+          <div class="d-row">
+            <button type="button" class="d-btn x-cat" data-s="2" data-e="2">Categorise</button>
+            <button type="button" class="d-btn x-post" data-s="5" data-e="5">Approve and post to Zoho</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap story">
+    <section><h2>Where the three hours went</h2><div>
+      <p>Every month, for every client, an operator typed each bank transaction into Zoho Books and chose its ledger account. <b>Two jobs: copying rows, and judgement.</b></p>
+    </div></section>
+    <section><h2>First problem: can you trust what the AI extracted?</h2><div>
+      <p>One wrongly extracted amount puts the books out. So I built a <b>validation check</b>: every extracted row is tested against the statement's own running balance, and the row where the numbers stop adding up is flagged.</p>
+    </div><div class="slides" data-slides><div class="track"><figure class="slide"><div class="frame"><img src="/img/bookkeeping/02-doesnt-tie.webp" width="1800" height="1125" loading="lazy" alt="Import screen after extraction, row 5 flagged, status Doesn't tie"><span class="mark" style="left:61.1%;top:8.6%;width:7.6%;height:2.6%"><b>1</b></span><span class="mark" style="left:59.7%;top:33.8%;width:40.3%;height:25.4%"><b>2</b></span></div><figcaption><b>The balance stops adding up at row 5.</b> <i>1</i> The check fails, and posting is locked. <i>2</i> The tool points at the row where the previous balance, less this amount, no longer equals the balance printed on the statement.</figcaption></figure><figure class="slide"><div class="frame"><img src="/img/bookkeeping/03-balanced.webp" width="1800" height="1125" loading="lazy" alt="The same statement after the fix, status Balanced, 30 rows ready to post"><span class="mark" style="left:61.1%;top:8.6%;width:5.7%;height:2.6%"><b>1</b></span><span class="mark" style="left:88.9%;top:93.8%;width:9.7%;height:4.7%"><b>2</b></span></div><figcaption><b>The operator corrects the amount on screen.</b> <i>1</i> Every row's balance adds up again. <i>2</i> Posting unlocks.</figcaption></figure></div><div class="sctl"><span data-count></span><span>Real product, made-up client. Click the right side of the screen to go on, the left side to go back.</span></div></div></section>
+    <section><h2>Second problem: which account?</h2><div>
+      <p>For each transaction the tool finds the <b>five most similar past transactions</b> from that client and suggests the account most of them used. The operator sees that evidence.</p>
+      <p><b>It removes a dependency.</b> The firm used to rely on the one operator who knew each client's books. Now that knowledge sits in the system, so any operator can pick up any client.</p>
+    </div><div class="slides" data-slides><div class="track"><figure class="slide"><div class="frame"><img src="/img/bookkeeping/05-categorise-list.webp" width="1800" height="1125" loading="lazy" alt="Categorisation list with Suggested and Needs review lines"><span class="mark" style="left:23.5%;top:32%;width:8%;height:60%"><b>1</b></span></div><figcaption><b>Every line gets a status.</b> <i>1</i> Suggested means confident. Needs review means the tool has doubts and says so.</figcaption></figure><figure class="slide"><div class="frame"><img src="/img/bookkeeping/06-evidence-supports.webp" width="1800" height="1125" loading="lazy" alt="Details panel for a suggested line where three past transactions all support the account"><span class="mark" style="left:69.2%;top:49%;width:29.4%;height:10%"><b>1</b></span><span class="mark" style="left:91.4%;top:65.2%;width:7.8%;height:21.5%"><b>2</b></span></div><figcaption><b>A confident suggestion.</b> <i>1</i> The reason, in plain English. <i>2</i> The three most similar past payments all went to the same account.</figcaption></figure><figure class="slide"><div class="frame"><img src="/img/bookkeeping/07-evidence-mixed.webp" width="1800" height="1125" loading="lazy" alt="Details panel for a needs-review line where past transactions disagree"><span class="mark" style="left:69.2%;top:49%;width:29.4%;height:10%"><b>1</b></span><span class="mark" style="left:91.4%;top:65.2%;width:7.8%;height:21.5%"><b>2</b></span></div><figcaption><b>An honest "not sure".</b> <i>1</i> The tool explains its doubt. <i>2</i> Past payments to this firm went to two different accounts, so a person decides.</figcaption></figure><figure class="slide"><div class="frame"><img src="/img/bookkeeping/08-reviewed-post.webp" width="1800" height="1125" loading="lazy" alt="Four lines ticked as reviewed, Post reviewed to Zoho button enabled"><span class="mark" style="left:94.8%;top:35%;width:2.5%;height:55%"><b>1</b></span><span class="mark" style="left:81.1%;top:93.8%;width:17.3%;height:4.7%"><b>2</b></span></div><figcaption><b>Nothing posts until a person ticks it.</b> <i>1</i> The operator ticks each line they have reviewed. <i>2</i> Only then can it go to Zoho Books.</figcaption></figure><figure class="slide"><div class="frame"><img src="/img/bookkeeping/10-matching.webp" width="1800" height="1125" loading="lazy" alt="Matching screen: a bank payment matched to a supplier bill by reference and amount"><span class="mark" style="left:23.2%;top:18.8%;width:41%;height:24.7%"><b>1</b></span><span class="mark" style="left:65.6%;top:37.2%;width:33.4%;height:10.8%"><b>2</b></span></div><figcaption><b>Reconciliation.</b> <i>1</i> A payment on the bank statement. <i>2</i> The bill it settles, matched by reference and amount for the operator to confirm.</figcaption></figure></div><div class="sctl"><span data-count></span><span>Real product, made-up client. Click the right side of the screen to go on, the left side to go back.</span></div></div></section>
+    <section><h2>Teaching it to say "I'm not sure"</h2><div>
+      <p><b>100% precision in the test.</b> On 478 real transactions, every one of the 449 it was confident about was correct.</p>
+      <div class="split" role="img" aria-label="Of 478 transactions, 449 were clear, 24 went to AI review and 5 were left to the operator"><i style="flex:449"></i><i style="flex:24"></i><i style="flex:5"></i></div>
+      <dl class="cut">
+        <div><dt>449 confident</dt><dd>94% of the total, none wrong</dd></div>
+        <div><dt>24 to AI review</dt><dd>5 were wrong, and the reviewer caught all 5</dd></div>
+        <div><dt>5 to the operator</dt><dd>Too uncertain to suggest</dd></div>
+      </dl>
+      <p><b>Cheap to run.</b> Only 5% of transactions needed the AI reviewer, at about half a US cent each.</p>
+    </div></section>
+    <section><h2>What didn't work</h2><div>
+      <p>Balancing out the busiest accounts <b>dropped accuracy to 70–93%</b>. More history is what helped: going from one month to five cut the lines it couldn't place <b>from 67 to 5</b>.</p>
+    </div></section>
+    <section><h2>Then people used it</h2><div>
+      <ul class="pts">
+        <li><b>No double posting.</b> Within a week of launch it checked Zoho for transactions already there.</li>
+        <li><b>Fixes the next day.</b> Operators asked for every ledger in the filter, CSV statements and bulk edit, and got them.</li>
+        <li><b>One rule since day one.</b> Nothing is written to Zoho until an operator approves it.</li>
+      </ul>
+    </div></section>
+  </div></div>
+  <div class="band" style="background:var(--panel)"><div class="wrap">
+    <h2>How it fits together</h2>
     <div class="stations">
       <div class="st"><b>Statement PDF</b><span>Uploaded per client, isolated storage</span></div>
       <div class="st"><b>AI extraction</b><span>Transactions pulled into structured rows</span></div>
+      <div class="st"><b>Validation</b><span>Rows checked against the running balance</span></div>
       <div class="st"><b>Categorisation</b><span>Mapped to the client's ledger accounts</span></div>
-      <div class="st"><b>Validation</b><span>Checks before anything reaches review</span></div>
+      <div class="st"><b>Reconciliation</b><span>Payments matched to bills and invoices</span></div>
       <div class="st h"><b>Operator approval</b><span>Every ledger write needs sign-off</span></div>
       <div class="st"><b>Zoho Books</b><span>Validated entries written, with an audit log</span></div>
     </div>
     <p class="key"><i></i>Human checkpoint</p>
   </div></div>
-  <div class="band" style="padding-top:0"><div class="wrap cols">
-    <div><h3>How I worked with the team</h3><ul class="pts">
-      <li>Scoped the workflow and its pain points with the firm's operators before writing code.</li>
-      <li>Built guardrails so every ledger write needs operator approval, keeping accountability for the books in their hands.</li>
-    </ul></div>
-    <div><h3>Built to run in production</h3><ul class="pts">
-      <li>Running on AWS with per-client cost caps.</li>
-      <li>Audit logs and strict data isolation between clients.</li>
-      <li>97.9% correct categorisation.</li>
-    </ul></div>
-  </div></div>
-  <div class="band" style="background:var(--panel)"><div class="wrap">
+  <div class="band"><div class="wrap">
     <h2>Results</h2>
     <div class="res">
       <div><b>6x faster</b><span>month-end bookkeeping, 3 hours to 30 minutes per client</span></div>
-      <div><b>97.9%</b><span>correct categorisation</span></div>
+      <div><b>100% precision</b><span>on the 94% of transactions it categorised with confidence, in a 478-transaction test</span></div>
       <div><b>Every entry</b><span>approved by an operator before it reaches the ledger</span></div>
     </div>
-    <p class="key" style="margin-top:20px">Stack: Python, FastAPI, Postgres, LLM structured extraction, AWS, Zoho Books API</p>
+    <p style="margin-top:24px">It runs on AWS, with audit logs, separate data for each client and a monthly AI spending limit per client.</p>
+    <p class="key">Stack: Python, FastAPI, Postgres, LLM structured extraction, AWS, Zoho Books API</p>
   </div></div>
-  <div class="band"><div class="wrap pager"><a href="/">← All case studies</a><a href="/chargebacks/">Next: Chargeback dispute automation →</a></div></div>
+  <div class="band"><div class="wrap pager"><a href="/">← All case studies</a><a href="/chargebacks/">Next: Payment dispute automation →</a></div></div>
 </section></main>
 <footer class="band"><div class="wrap">
-  <span>Vamshi Kodipaka · Forward Deployed Engineer · Bengaluru</span>
+  <span>Vamshi Kodipaka · AI and Automation Engineer · Bengaluru</span>
   <span><a href="mailto:vamshi.kodipaka01@gmail.com">vamshi.kodipaka01@gmail.com</a> · <a href="https://github.com/vamshi-ka">GitHub</a></span>
 </div></footer>
+<script src="/nav.js"></script>
+<script src="/slides.js"></script>
+<script src="/demo.js"></script>
+<script>
+(function () {
+  var root = document.querySelector("#demo-bk"), ev = document.querySelector("#bk-ev");
+  var E = [
+    ["Northwind Logistics · +12,500.00", "A regular customer. The last three receipts from Northwind were all booked to Sales.", [["May · 11,800.00 · Sales", 1], ["Apr · 12,500.00 · Sales", 1], ["Mar · 9,950.00 · Sales", 1]]],
+    ["GIRO Tax Office GST · −3,890.40", "A quarterly GST payment. Every earlier one went to GST Payable.", [["Mar · 3,612.10 · GST Payable", 1], ["Dec · 4,020.55 · GST Payable", 1], ["Sep · 3,480.00 · GST Payable", 1]]],
+    ["Salary Payroll June · −24,155.00", "The monthly payroll run. Same description and a similar amount every month.", [["May · 24,155.00 · Salaries", 1], ["Apr · 23,900.00 · Salaries", 1], ["Mar · 23,900.00 · Salaries", 1]]],
+    ["Card Settlement · +862.75", "Card takings paid in by the card company. Past settlements were booked to Sales.", [["02 Jun · 1,140.20 · Sales", 1], ["May · 790.00 · Sales", 1], ["May · 915.60 · Sales", 1]]],
+    ["TT Hualian Electronics · −19,043.18", "Past payments to this supplier went to two different accounts, so check this one.", [["Apr · 21,450.00 · Purchases", 1], ["Mar · 18,200.00 · Purchases", 1], ["Jan · 6,300.00 · Equipment", 0]]],
+    ["City Utilities · −412.60", "A monthly utility bill. Every earlier one went to Utilities.", [["May · 398.10 · Utilities", 1], ["Apr · 421.75 · Utilities", 1], ["Mar · 405.30 · Utilities", 1]]]
+  ];
+  function show(k) {
+    var e = E[k];
+    ev.innerHTML = "<p><b>" + e[0] + "</b></p><p>" + e[1] + "</p>" + e[2].map(function (p) {
+      return '<div class="past"><span>' + p[0] + '</span><span class="pill ' + (p[1] ? "tiep" : "warn") + '">' + (p[1] ? "Supports" : "Dissents") + "</span></div>";
+    }).join("");
+    root.querySelectorAll(".x-r").forEach(function (r) { r.classList.toggle("sel", +r.dataset.r === k); });
+  }
+  root.addEventListener("click", function (e) {
+    var r = e.target.closest(".x-r");
+    if (r && +root.dataset.step >= 3) show(+r.dataset.r);
+  });
+  root.addEventListener("step", function (e) {
+    if (e.detail === 3) show(0);
+    if (e.detail === 4) show(4);
+    if (e.detail < 3) root.querySelectorAll(".x-r").forEach(function (r) { r.classList.remove("sel"); });
+  });
+})();
+demo("#demo-bk", [
+  {say: "A client's bank statement has arrived as a PDF. <b>Click Extract with AI.</b>", hot: ".x-extract", work: ["Reading the PDF, page by page", "Extracting each transaction into a row", "Checking every row against the running balance"]},
+  {say: "The tool checks every row: previous balance, plus or minus the amount, must equal the balance the bank printed. Row 5 fails. Usually the AI fixes this itself; this time it asks a person. <b>Click the red amount to correct it.</b>", hot: ".x-amt", work: ["Re-running the balance check on every row"]},
+  {say: "Every row ties, so what the AI extracted matches the statement. <b>Click Categorise.</b>", hot: ".x-cat", work: ["Finding the five most similar past transactions for each row", "Scoring how strongly they agree", "Sending the doubtful row to the AI reviewer"]},
+  {say: "Five confident suggestions, drawn from this client's past transactions. Click any row to see why. Then <b>click the row marked Needs review.</b>", hot: ".x-row"},
+  {say: "It shows its evidence and leaves the call to a person. <b>Click Book to Purchases.</b>", hot: ".x-pick"},
+  {say: "Nothing has reached the ledger yet. A person approves first. <b>Click Approve and post.</b>", hot: ".x-post", work: ["Checking Zoho for entries already there", "Writing 6 approved entries to Zoho Books", "Saving the audit log"]},
+  {say: "<b>Six entries in Zoho Books</b>, checked row by row and approved by a person. The real job went from about 3 hours to 30 minutes per client."}
+]);
+</script>
 </body>
 </html>
