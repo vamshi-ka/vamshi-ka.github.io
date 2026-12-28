@@ -1,0 +1,18 @@
+/* Blonde: light-roast coffee bean and espresso */
+:root{
+  --field:#d3a56d;
+  --onfield:#27150c;
+  --fabric2:#84481a;
+  --accent-light:#84481a;
+  --accent-dark:#dcae7a;
+  --bg-light:#fdf9f3;
+  --bg-dark:#1a100b;
+  --ink-light:#27150c;
+  --ink-dark:#f5ede4;
+  --soft-light:#6a574c;
+  --soft-dark:#c2b0a4;
+  --line-light:#eadfd0;
+  --line-dark:#3c2a20;
+  --panel-light:#f6eee2;
+  --panel-dark:#251710;
+}
