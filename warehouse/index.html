@@ -18,15 +18,19 @@
 <body>
 <nav><div class="wrap">
   <a class="me" href="/">Vamshi Kodipaka</a>
-  <a class="l" href="/bookkeeping/">Bookkeeping</a>
-  <a class="l" href="/chargebacks/">Chargebacks</a>
-  <a class="l" href="/sku-generator/">SKU Generator</a>
-  <a class="l on" href="/warehouse/">Warehouse</a>
+  <button type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a class="l" href="/bookkeeping/">Bookkeeping</a>
+    <a class="l" href="/chargebacks/">Chargebacks</a>
+    <a class="l" href="/sku-generator/">SKU Generator</a>
+    <a class="l on" href="/warehouse/" aria-current="page">Warehouse</a>
+    <a class="l" href="/shopping-assistant/">Shopping Assistant</a>
+  </div>
 </div></nav>
 <main><section class="case">
-  <div class="band red"><div class="wrap">
+  <div class="band field"><div class="wrap">
     <div class="client">The Affordable Organic Store · Data Analyst to Automation Engineer · Mar 2023 to Sep 2023</div>
-    <h1>Warehouse automation</h1>
+    <div class="h1row"><h1>Warehouse automation</h1><a class="tryit" href="#try">Try it ↓</a></div>
     <p class="sum">Floor staff handled courier selection, weight logging and barcode printing by hand. I automated them inside Google Sheets, the tool they already used, which made cost-optimised multi-courier routing possible. The company kept me on as a freelance engineer for 1.5 years after I left.</p>
     <div class="ba">
       <div class="pane b">
@@ -56,7 +60,53 @@
       </div>
     </div>
   </div></div>
-  <div class="band"><div class="wrap cols">
+  <div class="band" id="try"><div class="wrap">
+    <h2>Try one slice of it</h2>
+    <p class="lead">Choosing the courier was one part of the automation, and the easiest to show. A working miniature with made-up data.</p>
+    <div class="demo" id="demo-wh">
+      <div class="d-top"><span class="d-n"></span><p class="d-say"></p><button type="button" data-restart>Start again</button></div>
+      <div class="d-app d-wh">
+        <div class="d-pane">
+          <p class="d-h"><span>Packing desk</span></p>
+          <label class="d-f"><span>Order number</span><b class="d-in" data-on="1"><span data-s="1">ORD-20418</span></b></label>
+          <label class="d-f"><span>Weight on the scale</span><b class="d-in" data-on="1"><span data-s="1">1.2 kg</span></b></label>
+          <label class="d-f"><span>Box</span><b class="d-in" data-on="1"><span data-s="1">30 × 20 × 15 cm</span></b></label>
+          <div class="d-row">
+            <button type="button" class="d-btn x-enter" data-s="0" data-e="0">Enter order and weight</button>
+            <button type="button" class="d-btn x-find" data-s="1" data-e="1">Find the best courier</button>
+          </div>
+        </div>
+        <div class="d-pane">
+          <p class="d-h"><span>What the sheet does</span></p>
+          <ol class="d-log">
+            <li data-s="2">Looking up the order <em>2 items · Pune</em></li>
+            <li data-s="3">Reading the delivery PIN code <em>411038</em></li>
+            <li data-s="4">Checking which couriers deliver there <em>DTDC ✓ · Tirupati ✓ · Maruti ✓</em></li>
+            <li data-s="5">Working out the weight couriers charge for <em>box counts as 1.8 kg, more than the 1.2 kg on the scale</em></li>
+            <li data-s="6">Comparing prices</li>
+          </ol>
+          <table class="d-t" data-s="6" style="margin-top:10px">
+            <tr><th>Courier</th><th>Delivers to 411038</th><th class="r">Price for 1.8 kg</th></tr>
+            <tr class="best"><td><b>DTDC</b></td><td>Yes</td><td class="r"><b>₹92</b> · cheapest</td></tr>
+            <tr><td>Shree Tirupati</td><td>Yes</td><td class="r">₹104</td></tr>
+            <tr><td>Shree Maruti</td><td>Yes</td><td class="r">₹118</td></tr>
+          </table>
+          <div class="d-row">
+            <button type="button" class="d-btn x-book" data-s="6" data-e="6">Book with DTDC</button>
+            <button type="button" class="d-btn x-print" data-s="7" data-e="7">Print label</button>
+          </div>
+          <div class="d-label" data-s="7">
+            <div><b>DTDC</b><span>ORD-20418 · Pune 411038 · 1.8 kg</span></div>
+            <div class="bars" aria-hidden="true"></div>
+            <span>D48 2201 7745</span>
+            <em data-s="8">Printed. Stick it on the box.</em>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="key">Prices and numbers here are made up. The steps are the real ones.</p>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap cols">
     <div><h3>Meeting staff where they work</h3><ul class="pts">
       <li>Built the automation in Google Sheets because floor staff already used it every day.</li>
       <li>Raised accuracy to 95%+ across courier selection, weight logging and barcode printing.</li>
@@ -67,11 +117,26 @@
       <li>Retained as a freelance engineer for 1.5 years after leaving.</li>
     </ul></div>
   </div></div>
-  <div class="band"><div class="wrap pager"><a href="/sku-generator/">← Previous: SKU Generator</a><a href="/shopping-assistant/">Also: AI shopping assistant →</a></div></div>
+  <div class="band"><div class="wrap pager"><a href="/sku-generator/">← Previous: SKU Generator</a><a href="/shopping-assistant/">Next: AI shopping assistant →</a></div></div>
 </section></main>
 <footer class="band"><div class="wrap">
-  <span>Vamshi Kodipaka · Forward Deployed Engineer · Bengaluru</span>
+  <span>Vamshi Kodipaka · AI and Automation Engineer · Bengaluru</span>
   <span><a href="mailto:vamshi.kodipaka01@gmail.com">vamshi.kodipaka01@gmail.com</a> · <a href="https://github.com/vamshi-ka">GitHub</a></span>
 </div></footer>
+<script src="/nav.js"></script>
+<script src="/demo.js"></script>
+<script>
+demo("#demo-wh", [
+  {say: "A parcel is packed and on the scale. <b>Click Enter order and weight.</b>", hot: ".x-enter"},
+  {say: "That is all the packer types. Before, the next five checks were done by hand for every parcel. <b>Click Find the best courier.</b>", hot: ".x-find"},
+  {say: "Looking up the order…", auto: 1800},
+  {say: "Reading the delivery PIN code…", auto: 1800},
+  {say: "Checking the PIN code with each courier…", auto: 2000},
+  {say: "Working out the weight couriers will charge for…", auto: 2100},
+  {say: "DTDC is cheapest for this parcel. <b>Click Book with DTDC.</b>", hot: ".x-book"},
+  {say: "Booked, and the barcode label is ready. <b>Click Print label.</b>", hot: ".x-print"},
+  {say: "<b>Two clicks instead of five manual checks.</b> The weight is logged, the cheapest courier is booked and the label is on the box."}
+]);
+</script>
 </body>
 </html>

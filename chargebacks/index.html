@@ -18,16 +18,20 @@
 <body>
 <nav><div class="wrap">
   <a class="me" href="/">Vamshi Kodipaka</a>
-  <a class="l" href="/bookkeeping/">Bookkeeping</a>
-  <a class="l on" href="/chargebacks/">Chargebacks</a>
-  <a class="l" href="/sku-generator/">SKU Generator</a>
-  <a class="l" href="/warehouse/">Warehouse</a>
+  <button type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a class="l" href="/bookkeeping/">Bookkeeping</a>
+    <a class="l on" href="/chargebacks/" aria-current="page">Chargebacks</a>
+    <a class="l" href="/sku-generator/">SKU Generator</a>
+    <a class="l" href="/warehouse/">Warehouse</a>
+    <a class="l" href="/shopping-assistant/">Shopping Assistant</a>
+  </div>
 </div></nav>
 <main><section class="case">
-  <div class="band red"><div class="wrap">
+  <div class="band field"><div class="wrap">
     <div class="client">C-Bazaar · E-commerce · 2026</div>
-    <h1>Chargeback dispute automation</h1>
-    <p class="sum">Fighting a chargeback meant an hour of staff time digging through payment, helpdesk and order systems for evidence, against a hard deadline. AI agents now pull the order context and history into one place, and the operator reviews and files.</p>
+    <div class="h1row"><h1>Payment dispute automation</h1><a class="tryit" href="#try">Try it ↓</a></div>
+    <p class="sum">Fighting a chargeback meant an hour of staff time digging through payment, helpdesk and order systems for evidence, against a hard deadline. Now the tool gathers the order context and history into the helpdesk ticket, drafts the response, and staff review and file.</p>
     <div class="ba">
       <div class="pane b">
         <div class="tag"><span>Before</span><span>per dispute</span></div>
@@ -49,46 +53,119 @@
           </div>
           <span class="btn">Review and file</span>
         </div>
-        <div><p class="cap">Everything in one place; the operator decides and files.</p><div class="tb"><i style="width:25%"></i></div></div>
+        <div><p class="cap">Everything on one ticket; staff decide and file.</p><div class="tb"><i style="width:25%"></i></div></div>
       </div>
     </div>
   </div></div>
-  <div class="band"><div class="wrap">
-    <h2>The system</h2>
+  <div class="band" id="try"><div class="wrap">
+    <h2>Try it</h2>
+    <p class="lead">A working miniature of one dispute, with made-up data. Follow the highlighted button.</p>
+    <div class="demo" id="demo-cb">
+      <div class="d-top"><span class="d-n"></span><p class="d-say"></p><button type="button" data-restart>Start again</button></div>
+      <div class="d-app d-cb">
+        <div class="d-pane">
+          <p class="d-h"><span>Helpdesk</span><span class="pill warn" data-s="1" data-e="5">Reply due in 9 days</span><span class="pill ok" data-s="6">Filed, 9 days early</span></p>
+          <div class="d-inbox x-open" data-s="0" data-e="0" tabindex="0"><span><b>New dispute</b> · Order #48213 · US$248.00 · "Item not received"</span><span class="pill warn">New</span></div>
+          <div class="d-thread" data-s="1" data-follow>
+            <div class="d-note bot"><i>Private note · chargeback tool</i><pre>Order #48213 · US$248.00 · reason: item not received
+Delivered 14 days ago by courier, signed for
+2 earlier tickets from this customer
+Bank deadline: 9 days</pre></div>
+            <div class="d-note bot"><i>Private note · chargeback tool · draft email, not sent</i><pre>Dear customer, we see you have raised a dispute for order #48213. Our records show it was delivered and signed for…</pre></div>
+            <div class="d-note" data-s="2"><i>Private note · staff</i><pre>/evidences</pre></div>
+            <div class="d-note bot" data-s="2"><i>Private note · chargeback tool</i><pre>✅ Already filled
+    tracking number — from the courier record
+    customer details — from the order system
+⏳ Still needed from you
+    delivery proof (required) — upload the signed proof as a PDF</pre></div>
+            <div class="d-note" data-s="3"><i>Private note · staff</i><pre>📎 delivery-proof.pdf</pre></div>
+            <div class="d-note" data-s="4"><i>Private note · staff</i><pre>/rebuttal</pre></div>
+            <div class="d-note bot" data-s="4"><i>Private note · chargeback tool · draft</i><pre>rebuttal.txt
+The order was delivered to the cardholder's address and signed for. Tracking and the signed proof are attached. The customer did not contact us before disputing…</pre></div>
+            <div class="d-note" data-s="5"><i>Private note · staff</i><pre>/stage</pre></div>
+            <div class="d-note bot" data-s="5"><i>Private note · chargeback tool</i><pre>✅ Evidence staged on Stripe. Review and submit.</pre></div>
+          </div>
+        </div>
+        <div class="d-pane d-side">
+          <div data-s="1">
+            <p class="d-h"><span>Type a command</span></p>
+            <div class="d-cmds">
+              <button type="button" class="d-btn x-ev">/evidences</button>
+              <button type="button" class="d-btn x-reb">/rebuttal</button>
+              <button type="button" class="d-btn x-stage">/stage</button>
+            </div>
+            <div class="d-row"><button type="button" class="d-btn x-up">Upload delivery proof</button></div>
+          </div>
+          <div class="d-box" data-s="1">
+            <p class="d-h"><span>Stripe · bank's evidence form</span>
+              <span class="pill soft" data-s="1" data-e="4">Empty</span><span class="pill warn" data-s="5" data-e="5">Draft</span><span class="pill ok" data-s="6">Submitted</span></p>
+            <ul data-s="5"><li>✓ Tracking number</li><li>✓ Delivery proof</li><li>✓ Customer communication</li><li>✓ Rebuttal</li></ul>
+            <div class="d-row" data-s="5" data-e="5"><button type="button" class="d-btn x-submit">Submit to bank</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap story">
+    <section><h2>It works inside the helpdesk</h2><div>
+      <p><b>No new screen to learn.</b> When Stripe reports a dispute, the tool opens a helpdesk ticket with the order, shipments, past tickets and the bank's deadline attached.</p>
+      <p>Staff then <b>type short commands as private notes</b>, and the answer comes back as a note.</p>
+
+    </div></section>
+    <section><h2>The AI drafts, a person sends</h2><div>
+      <p><b>The AI never contacts the customer and never submits to the bank.</b> Emails arrive as drafts. Evidence is filled into Stripe's form as a draft, and staff press submit.</p>
+      <p>A test fails if anyone adds code that submits for them.</p>
+    </div></section>
+    <section><h2>Built from 88 past cases</h2><div>
+      <p>Before writing prompts I studied <b>88 of the client's past disputes</b>: what the emails said, and what a strong argument to the bank looked like. Those patterns shape every draft.</p>
+    </div></section>
+    <section><h2>Changed by the people using it</h2><div>
+      <ul class="pts">
+        <li><b>Shorter checklist.</b> The first one was too long to read in a queue. Now it is one line per item.</li>
+        <li><b>Work in passes.</b> Staging used to refuse if anything was missing. Now it stages what exists and lists what is left.</li>
+        <li><b>Useful reminders.</b> Three days before the deadline, the checklist posts itself on the ticket.</li>
+      </ul>
+    </div></section>
+  </div></div>
+  <div class="band" style="background:var(--panel)"><div class="wrap">
+    <h2>How it fits together</h2>
     <div class="stations">
-      <div class="st"><b>Dispute opens</b><span>Picked up from Stripe</span></div>
-      <div class="st"><b>Agents gather context</b><span>Order data, history and HappyFox tickets</span></div>
-      <div class="st"><b>One case view</b><span>Evidence assembled per dispute</span></div>
-      <div class="st h"><b>Operator review</b><span>Staff check the case and approve</span></div>
-      <div class="st"><b>Filed on time</b><span>Before the deadline, with the evidence available</span></div>
+      <div class="st"><b>Dispute opens</b><span>Stripe notifies the tool</span></div>
+      <div class="st"><b>Context gathered</b><span>Order, shipments and past tickets</span></div>
+      <div class="st"><b>Ticket opened</b><span>In the helpdesk, due on the bank's deadline</span></div>
+      <div class="st"><b>AI drafts</b><span>Email, evidence checklist and rebuttal</span></div>
+      <div class="st h"><b>Staff review</b><span>They send the email and submit to the bank</span></div>
+      <div class="st"><b>Case closes</b><span>Outcome and summary posted on the ticket</span></div>
     </div>
     <p class="key"><i></i>Human checkpoint</p>
   </div></div>
-  <div class="band" style="padding-top:0"><div class="wrap cols">
-    <div><h3>Designed around the support team</h3><ul class="pts">
-      <li>Built the workflow around how the client's support staff already handled disputes.</li>
-      <li>One case view replaces jumping between Stripe, HappyFox and internal systems.</li>
-      <li>Staff stay in control of what is filed.</li>
-    </ul></div>
-    <div><h3>Under the hood</h3><ul class="pts">
-      <li>AI agents, each with a narrow job in the dispute flow.</li>
-      <li>Integrations with Stripe, HappyFox and the client's internal systems.</li>
-      <li>Every case is filed before its deadline with the evidence available.</li>
-    </ul></div>
-  </div></div>
-  <div class="band" style="background:var(--panel)"><div class="wrap">
+  <div class="band"><div class="wrap">
     <h2>Results</h2>
     <div class="res">
       <div><b>4x faster</b><span>staff time per dispute, 1 hour to 15 minutes</span></div>
       <div><b>0</b><span>missed dispute deadlines</span></div>
+      <div><b>Every case</b><span>reviewed by staff before anything reaches the customer or the bank</span></div>
     </div>
-    <p class="key" style="margin-top:20px">Stack: Claude, multi-agent workflows, Stripe, HappyFox, internal system integrations</p>
+    <p class="key" style="margin-top:20px">Stack: Python, FastAPI, Celery, Postgres, Claude, Stripe and HappyFox APIs, AWS</p>
   </div></div>
   <div class="band"><div class="wrap pager"><a href="/bookkeeping/">← Previous: AI bookkeeping pipeline</a><a href="/sku-generator/">Next: SKU Generator →</a></div></div>
 </section></main>
 <footer class="band"><div class="wrap">
-  <span>Vamshi Kodipaka · Forward Deployed Engineer · Bengaluru</span>
+  <span>Vamshi Kodipaka · AI and Automation Engineer · Bengaluru</span>
   <span><a href="mailto:vamshi.kodipaka01@gmail.com">vamshi.kodipaka01@gmail.com</a> · <a href="https://github.com/vamshi-ka">GitHub</a></span>
 </div></footer>
+<script src="/nav.js"></script>
+<script src="/demo.js"></script>
+<script>
+demo("#demo-cb", [
+  {say: "A customer has disputed a card payment, and the bank's clock is running. <b>Click the new dispute.</b>", hot: ".x-open", work: ["Reading the dispute from Stripe", "Pulling the order and shipments from the order system", "Finding the customer's earlier tickets in the helpdesk", "Drafting an email to the customer"]},
+  {say: "The tool has already gathered the order, the delivery and past tickets, and drafted an email. <b>Click /evidences</b> to ask what the bank needs.", hot: ".x-ev", work: ["Reading the ticket and its attachments", "Matching what exists to what the bank asks for"]},
+  {say: "One item is missing, and it says exactly what. <b>Click Upload delivery proof.</b>", hot: ".x-up"},
+  {say: "Now the argument to the bank. <b>Click /rebuttal.</b>", hot: ".x-reb", work: ["Reading the case facts and the uploaded proof", "Drafting the argument to the bank"]},
+  {say: "A draft, written from the facts of this case. <b>Click /stage</b> to fill in the bank's form.", hot: ".x-stage", work: ["Checking every file is present", "Uploading files to Stripe", "Filling in the evidence form as a draft"]},
+  {say: "The form is filled in as a draft, and the tool stops there. Sending it is a person's decision. <b>Click Submit to bank.</b>", hot: ".x-submit"},
+  {say: "<b>Filed with days to spare.</b> About an hour of digging became about 15 minutes of checking, and a person made the call."}
+]);
+</script>
 </body>
 </html>

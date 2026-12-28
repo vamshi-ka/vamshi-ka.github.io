@@ -6,10 +6,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<title>Vamshi Kodipaka, Forward Deployed Engineer</title>
-<meta name="description" content="Forward Deployed Engineer in Bengaluru. Case studies of production AI systems built with operations teams.">
-<meta property="og:title" content="Vamshi Kodipaka, Forward Deployed Engineer">
-<meta property="og:description" content="Forward Deployed Engineer in Bengaluru. Case studies of production AI systems built with operations teams.">
+<title>Vamshi Kodipaka, AI and Automation Engineer</title>
+<meta name="description" content="AI and Automation Engineer in Bengaluru. I build tools that take repetitive work off operations teams, so people can spend their attention on the work only they can do.">
+<meta property="og:title" content="Vamshi Kodipaka, AI and Automation Engineer">
+<meta property="og:description" content="AI and Automation Engineer in Bengaluru. I build tools that take repetitive work off operations teams, so people can spend their attention on the work only they can do.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vamshi-ka.github.io/">
 <link rel="canonical" href="https://vamshi-ka.github.io/">
@@ -18,67 +18,81 @@
 <body>
 <nav><div class="wrap">
   <a class="me" href="/">Vamshi Kodipaka</a>
-  <a class="l" href="/bookkeeping/">Bookkeeping</a>
-  <a class="l" href="/chargebacks/">Chargebacks</a>
-  <a class="l" href="/sku-generator/">SKU Generator</a>
-  <a class="l" href="/warehouse/">Warehouse</a>
+  <button type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a class="l" href="/bookkeeping/">Bookkeeping</a>
+    <a class="l" href="/chargebacks/">Chargebacks</a>
+    <a class="l" href="/sku-generator/">SKU Generator</a>
+    <a class="l" href="/warehouse/">Warehouse</a>
+    <a class="l" href="/shopping-assistant/">Shopping Assistant</a>
+  </div>
 </div></nav>
 <main><section class="">
-  <div class="band red"><div class="wrap hero">
+  <div class="band field"><div class="wrap hero">
     <div>
       <h1>Vamshi Kodipaka</h1>
-      <div class="role">Forward Deployed Engineer, Bengaluru</div>
-      <p>I embed with operations teams, turn messy workflows into well-scoped problems and ship production AI systems they rely on every day. Client lead and engineer on every engagement: discovery, SOW, build, rollout, operator training and production support.</p>
+      <div class="role">AI and Automation Engineer, Bengaluru</div>
+      <p class="pitch">I build tools that take repetitive work off operations teams, so people can spend their attention on the work only they can do. Hours become minutes, while control and accountability stay with them.</p>
       <div class="contact">
-        <a href="mailto:vamshi.kodipaka01@gmail.com">vamshi.kodipaka01@gmail.com</a>
-        <a href="https://github.com/vamshi-ka">github.com/vamshi-ka</a>
+        <a href="mailto:vamshi.kodipaka01@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/vamshi-kodipaka-5aa8181b9">LinkedIn</a>
+        <a href="https://github.com/vamshi-ka">GitHub</a>
       </div>
     </div>
     <div class="figs">
       <div><b>6x</b><span>Faster month-end bookkeeping per client</span></div>
-      <div><b>97.9%</b><span>Correct ledger categorisation</span></div>
-      <div><b>1h → 15m</b><span>Staff time per chargeback dispute</span></div>
-      <div><b>0</b><span>Missed chargeback deadlines</span></div>
+      <div><b>94%</b><span>Transactions categorised with zero errors, in a 478-transaction test</span></div>
+      <div><b>1h → 15m</b><span>Staff time per payment dispute</span></div>
+      <div><b>0</b><span>Missed dispute deadlines</span></div>
     </div>
   </div></div>
 
-  <div class="band"><div class="wrap">
-    <h2>Case studies</h2>
-    <p class="lead">Each one is a client deployment: how the team worked before, what I built with them, and how they work now.</p>
+  <div class="band" id="work"><div class="wrap">
+    <h2>Work</h2>
+    <p class="lead">Each one started with a team losing hours to the same task. Here is what the task was, what I built and how they work now.</p>
     <div class="cards">
-      <a class="card" href="/bookkeeping/"><span class="k">IMC Outsourcing Solutions · Finance operations · 2026</span><h3>AI bookkeeping pipeline</h3><span class="ba-mini"><s>3 hours</s><em>30 minutes</em></span><span class="go">Bank-statement PDFs to operator-approved ledger entries in Zoho Books.</span></a>
-      <a class="card" href="/chargebacks/"><span class="k">C-Bazaar · E-commerce · 2026</span><h3>Chargeback dispute automation</h3><span class="ba-mini"><s>1 hour</s><em>15 minutes</em></span><span class="go">AI agents gather order context from Stripe, HappyFox and internal systems into one place.</span></a>
-      <a class="card" href="/sku-generator/"><span class="k">C-Bazaar · E-commerce · 2026</span><h3>SKU Generator (AI fabric swap)</h3><span class="ba-mini"><s>Prompting</s><em>Point and click</em></span><span class="go">Catalogue staff draw over a garment, pick a fabric, and the tool writes the Gemini prompt.</span></a>
-      <a class="card" href="/warehouse/"><span class="k">The Affordable Organic Store · 2023</span><h3>Warehouse automation</h3><span class="ba-mini"><s>By hand</s><em>95%+ accurate</em></span><span class="go">Courier selection, weight logging and barcode printing, automated in Google Sheets.</span></a>
+      <div class="cardw"><a class="card" href="/bookkeeping/"><span class="k">Finance operations · IMC Outsourcing Solutions · 2026</span><h3>AI bookkeeping</h3><span class="ba-mini"><s>3 hours</s><em>30 minutes</em></span><span class="go">Month-end bookkeeping took an operator three hours per client. Now the tool reads the bank statements, checks its own work, and the operator reviews and approves.</span></a><a class="tryit sm" href="/bookkeeping/?try">Try it →</a></div>
+      <div class="cardw"><a class="card" href="/chargebacks/"><span class="k">Payments · C-Bazaar · 2026</span><h3>Payment dispute automation</h3><span class="ba-mini"><s>1 hour</s><em>15 minutes</em></span><span class="go">Every chargeback meant an hour of digging through Stripe, the helpdesk and order systems. Now the evidence arrives in one place, and staff review it before filing.</span></a><a class="tryit sm" href="/chargebacks/?try">Try it →</a></div>
+      <div class="cardw"><a class="card" href="/sku-generator/"><span class="k">Catalogue · C-Bazaar · 2026</span><h3>SKU Generator</h3><span class="ba-mini"><s>Prompting</s><em>Point and click</em></span><span class="go">Catalogue staff needed fabric variants of each garment but shouldn't have to write image prompts. Now they mark the garment, pick a fabric, and the tool writes the prompt.</span></a><a class="tryit sm" href="/sku-generator/?try">Try it →</a></div>
+      <div class="cardw"><a class="card" href="/warehouse/"><span class="k">Warehouse · The Affordable Organic Store · 2023</span><h3>Warehouse automation</h3><span class="ba-mini"><s>By hand</s><em>95%+ accurate</em></span><span class="go">Floor staff chose couriers, logged weights and printed barcodes by hand. I automated all three inside the Google Sheet they already used.</span></a><a class="tryit sm" href="/warehouse/?try">Try it →</a></div>
     </div>
-    <div class="also">
-      <a href="/shopping-assistant/" style="text-decoration:none"><b>AI shopping assistant · 2024 to 2025</b><span>A custom e-commerce chatbot; high-intent chat cohorts converted at 2x the baseline (4% vs 2%).</span></a>
+    <div class="also two">
+      <a href="/shopping-assistant/"><b>AI shopping assistant · 2024 to 2025</b><span>A shopping assistant on the website and WhatsApp. High-intent chats converted at 4%, against a 2% baseline.</span></a>
+      <div><b>Forex trading bot · 2021 to 2022</b><span>A Python bot that fetched live prices, ran technical analysis and placed trades with real money. Case study coming.</span></div>
     </div>
   </div></div>
 
   <div class="band" style="background:var(--panel)"><div class="wrap">
-    <h2>How I run a deployment</h2>
+    <h2>How I work</h2>
     <div class="how">
-      <div><b>Embed</b><span>Sit with the operators, map the real workflow and find where the hours go.</span></div>
-      <div><b>Scope</b><span>Write the SOW and agree the pain points worth solving first.</span></div>
-      <div><b>Build</b><span>Ship a production system with operator approval where mistakes are costly.</span></div>
-      <div><b>Run it</b><span>Train operators, measure accuracy and time saved, and support it in production.</span></div>
+      <div><b>1. Sit with the team</b><span>Watch the job being done, and find where the hours actually go.</span></div>
+      <div><b>2. Pick one problem</b><span>Agree in writing what to fix first and how we'll know it worked.</span></div>
+      <div><b>3. Build it with checks</b><span>The tool checks its own output, and a person approves anything costly to get wrong.</span></div>
+      <div><b>4. Stay after launch</b><span>Train the people using it, measure time saved and accuracy, and keep supporting it.</span></div>
     </div>
   </div></div>
 
-  <div class="band"><div class="wrap">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div><h3>Client delivery</h3><ul class="chips"><li>Discovery and scoping</li><li>Stakeholder communication</li></ul></div>
-      <div><h3>AI</h3><ul class="chips"><li>Claude, Gemini, Bedrock, OpenAI</li><li>Agentic applications</li><li>Multi-agent workflows</li><li>RAG</li><li>Structured outputs</li><li>MCP</li><li>Prompt engineering</li><li>Evals and validation</li><li>Cost controls</li><li>Human approval in the loop</li></ul></div>
-      <div><h3>Engineering</h3><ul class="chips"><li>Python, FastAPI</li><li>WebSockets</li><li>Postgres</li><li>Docker</li><li>AWS (EC2, Lambda, ECS, S3, CloudWatch)</li><li>CI/CD pipelines</li><li>Trace logging</li></ul></div>
+  <div class="band"><div class="wrap about">
+    <h2>About</h2>
+    <div>
+      <p>I studied economics at FLAME University, and my first real project was a forex trading bot that placed live trades.</p>
+      <p>Since 2023 I've been the founding engineer at Darban AI. I'm the tech lead on each project: I work out the problem with the team, build the tool, train the people who use it and support it afterwards.</p>
+      <p>Outside work I train MMA and jiu-jitsu, and I'm training for a 10K.</p>
     </div>
-    <p class="key" style="margin-top:28px">Founding Engineer (Forward Deployed) at Darban AI since Sep 2023. B.A. Economics, FLAME University, 2019 to 2022.</p>
+  </div></div>
+
+  <div class="band field"><div class="wrap closing">
+    <h2>Get in touch</h2>
+    <div class="contact">
+      <a href="mailto:vamshi.kodipaka01@gmail.com">vamshi.kodipaka01@gmail.com</a>
+      <a href="https://www.linkedin.com/in/vamshi-kodipaka-5aa8181b9">LinkedIn</a>
+      <a href="https://github.com/vamshi-ka">GitHub</a>
+    </div>
   </div></div>
 </section></main>
 <footer class="band"><div class="wrap">
-  <span>Vamshi Kodipaka · Forward Deployed Engineer · Bengaluru</span>
-  <span><a href="mailto:vamshi.kodipaka01@gmail.com">vamshi.kodipaka01@gmail.com</a> · <a href="https://github.com/vamshi-ka">GitHub</a></span>
+  <span>Vamshi Kodipaka · AI and Automation Engineer · Bengaluru</span>
 </div></footer>
+<script src="/nav.js"></script>
 </body>
 </html>

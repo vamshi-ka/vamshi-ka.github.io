@@ -18,32 +18,36 @@
 <body>
 <nav><div class="wrap">
   <a class="me" href="/">Vamshi Kodipaka</a>
-  <a class="l" href="/bookkeeping/">Bookkeeping</a>
-  <a class="l" href="/chargebacks/">Chargebacks</a>
-  <a class="l on" href="/sku-generator/">SKU Generator</a>
-  <a class="l" href="/warehouse/">Warehouse</a>
+  <button type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a class="l" href="/bookkeeping/">Bookkeeping</a>
+    <a class="l" href="/chargebacks/">Chargebacks</a>
+    <a class="l on" href="/sku-generator/" aria-current="page">SKU Generator</a>
+    <a class="l" href="/warehouse/">Warehouse</a>
+    <a class="l" href="/shopping-assistant/">Shopping Assistant</a>
+  </div>
 </div></nav>
 <main><section class="case">
-  <div class="band red"><div class="wrap">
+  <div class="band field"><div class="wrap">
     <div class="client">C-Bazaar · E-commerce · 2026</div>
-    <h1>SKU Generator (AI fabric swap)</h1>
+    <div class="h1row"><h1>SKU Generator (AI fabric swap)</h1><a class="tryit" href="#try">Try it ↓</a></div>
     <p class="sum">The catalogue team wanted to see existing garment designs in new fabrics. The model could do it, but only for people who could write long, precise image prompts. I turned prompting into point and click.</p>
     <div class="ba">
       <div class="pane b">
-        <div class="tag"><span>Before</span><span>a chat app</span></div>
+        <div class="tag"><span>Before</span><span>by prompt</span></div>
         <div class="fig">Write the prompt</div>
         <div class="ill">
           <div class="win"><div class="bar">Chat</div><div class="body prompt">Using image 1 as the base, change only the sleeves to the fabric in image 2. Keep the body fabric, buttons, stitching, fit, pose and lighting exactly the same. Match the scale of the print to the garment. Do not change the background. Do not add new details…</div></div>
           <span class="note">Illustrative prompt</span>
         </div>
-        <p class="cap">Every variant meant describing regions and fabrics in words, and fighting the chat app's limits.</p>
+        <p class="cap">Every variant meant describing parts and fabrics in words.</p>
       </div>
       <div class="pane a">
         <div class="tag"><span>After</span><span>the SKU Generator</span></div>
         <div class="fig">Point and click</div>
         <div class="ill sku">
           <svg viewBox="0 0 200 190" role="img" aria-label="A shirt with its sleeves marked for a fabric swap">
-            <defs><pattern id="fab" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#ff4a1c"/><rect width="4" height="10" fill="#c7300c"/></pattern></defs>
+            <defs><pattern id="fab" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" style="fill:var(--field)"/><rect width="4" height="10" style="fill:var(--fabric2)"/></pattern></defs>
             <path d="M70 20 L100 34 L130 20 L170 42 L160 92 L140 84 L140 178 L60 178 L60 84 L40 92 L30 42 Z" fill="#e9e1dc" stroke="#f4efec" stroke-width="2" stroke-linejoin="round"/>
             <path d="M130 20 L170 42 L160 92 L140 84 Z" fill="url(#fab)"/>
             <path d="M70 20 L30 42 L40 92 L60 84 Z" fill="url(#fab)"/>
@@ -54,7 +58,7 @@
           <div style="display:grid;gap:10px">
             <span class="note">Fabric library</span>
             <div class="sw">
-              <span style="background:#2b4a8b"></span><span class="on" style="background:repeating-linear-gradient(45deg,#ff4a1c 0 6px,#c7300c 6px 10px)"></span><span style="background:#d8c39a"></span>
+              <span style="background:#2b4a8b"></span><span class="on" style="background:repeating-linear-gradient(45deg,var(--field) 0 6px,var(--fabric2) 6px 10px)"></span><span style="background:#d8c39a"></span>
               <span style="background:#6b2d3c"></span><span style="background:#3f6b4a"></span><span style="background:#e9e1dc"></span>
             </div>
             <span class="btn">Generate</span>
@@ -64,8 +68,72 @@
       </div>
     </div>
   </div></div>
-  <div class="band"><div class="wrap">
-    <h2>The system</h2>
+  <div class="band" id="try"><div class="wrap">
+    <h2>Try it</h2>
+    <p class="lead">A working miniature of the tool, using one of its real results. Follow the highlight.</p>
+    <div class="demo" id="demo-sku">
+      <div class="d-top"><span class="d-n"></span><p class="d-say"></p><button type="button" data-restart>Start again</button></div>
+      <div class="d-app d-sku">
+        <div class="d-pane">
+          <p class="d-h"><span>1 · Mark the parts</span></p>
+          <div class="d-photo"><img src="/img/sku/before.jpg" width="600" height="825" alt="A model wearing a red floral top and skirt with a pink scarf">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <polygon class="p-top x-top" data-on="1" tabindex="0" points="37,17 50,16 58,16 66,18 71,24 73,36 68,40 62,34 43,34 40,44 35,46 36,28"/>
+              <polygon class="p-skirt x-skirt" data-on="2" tabindex="0" points="42,38 61,38 72,70 80,96 37,98 35,70"/>
+              <polygon class="p-lace x-lace" data-on="3" tabindex="0" points="50,17 57.6,17 57,27 53.5,29 50,26.5"/>
+            </svg></div>
+        </div>
+        <div class="d-pane">
+          <p class="d-h"><span>2 · Pick a fabric for each</span></p>
+          <div class="d-part" data-s="1"><i style="background:#e21e1e"></i><span>Top</span><span class="slot" data-on="4" data-bg="print"></span></div>
+          <div class="d-part" data-s="2"><i style="background:#3c3ceb"></i><span>Skirt</span><span class="slot" data-on="4" data-bg="print"></span></div>
+          <div class="d-part" data-s="3"><i style="background:#50e628"></i><span>Lace</span><span class="slot" data-on="4" data-bg="lace"></span></div>
+          <div data-s="3">
+            <p class="d-h" style="margin-top:18px"><span>Fabric library</span></p>
+            <div class="d-lib">
+              <button type="button" style="background-image:url(/img/sku/fab-brown.jpg)" aria-label="Brown fabric"></button>
+              <button type="button" class="x-fab" style="background-image:url(/img/sku/fab-print.png)" aria-label="Maroon print fabric"></button>
+              <button type="button" style="background-image:url(/img/sku/fab-teal.jpg)" aria-label="Teal fabric"></button>
+              <button type="button" style="background-image:url(/img/sku/fab-green.jpg)" aria-label="Green fabric"></button>
+              <button type="button" style="background-image:url(/img/sku/lace.jpg)" aria-label="Gold lace"></button>
+            </div>
+          </div>
+          <div class="d-row" data-s="4" data-e="4"><button type="button" class="d-btn x-gen">Generate</button></div>
+        </div>
+        <div class="d-pane">
+          <p class="d-h"><span>3 · Result</span></p>
+          <div class="d-result" data-s="0" data-e="4">The new version appears here.</div>
+          <div class="d-photo" data-s="5"><img src="/img/sku/after.jpg" width="441" height="658" alt="The same model and pose, with the top and skirt in a maroon geometric print and gold lace"></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <h3 style="margin-bottom:14px">The real screen</h3>
+    <figure class="shot">
+      <img src="/img/sku/interface.jpg" width="1911" height="1080" alt="The SKU Generator: a garment photo with the top, lace and skirt marked in colour, a fabric chosen for each part, and the generated result on the right">
+      <figcaption class="steps3"><span><b>1. Mark the parts.</b> Staff draw over the top, the lace and the skirt.</span><span><b>2. Pick a fabric for each.</b> From the client's own fabric library.</span><span><b>3. Generate.</b> The same garment and model, in the new fabrics.</span></figcaption>
+    </figure>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap story">
+    <section><h2>The problem was the interface</h2><div>
+      <p>The image model could already swap fabrics. What held the catalogue team back was <b>turning what they could see into a long, exact prompt</b>.</p>
+      <p>So the tool speaks their language: <b>draw on the part, choose the fabric</b>. It writes the prompt from those clicks.</p>
+    </div></section>
+    <section><h2>Then it grew</h2><div>
+      <ul class="pts">
+        <li><b>More than fabric.</b> New poses, backgrounds and colour changes for the same garment.</li>
+        <li><b>The words too.</b> A second tool reads product photos, fills in the tags from the client's own list and drafts the listing copy, with a person reviewing.</li>
+        <li><b>Each SKU is a saved project</b>, not a lost chat.</li>
+      </ul>
+    </div></section>
+    <section><h2>The hard part came after the build</h2><div>
+      <p><b>Training people was harder than building the tool.</b> The client's restrictions meant we couldn't go back and forth with the staff who would use it.</p>
+      <p>So we built many things quickly instead of one thing well. <b>People are using it, but not yet to its full potential.</b> Next time I would push for time with the users before adding features.</p>
+    </div></section>
+  </div></div>
+  <div class="band" style="background:var(--panel)"><div class="wrap">
+    <h2>How it fits together</h2>
     <div class="stations">
       <div class="st"><b>Pick a design</b><span>An existing garment from the catalogue</span></div>
       <div class="st h"><b>Draw regions</b><span>Staff mark the parts of the garment to change</span></div>
@@ -76,26 +144,32 @@
     </div>
     <p class="key"><i></i>Where the operator acts</p>
   </div></div>
-  <div class="band" style="padding-top:0"><div class="wrap cols">
-    <div><h3>The problem was the interface, not the model</h3><ul class="pts">
-      <li>The image model could already do fabric swaps. What held the team back was turning what they could see into a precise written prompt.</li>
-      <li>Catalogue staff think in garment regions and fabrics, so the tool speaks that language: draw on the region, choose the fabric.</li>
-      <li>The tool translates those clicks into the prompt, so prompting skill stops being a requirement.</li>
-    </ul></div>
-    <div><h3>What changed for the operator</h3><ul class="pts">
-      <li>Non-technical staff now produce fabric variants of existing designs themselves.</li>
-      <li>Swatches come from the client's own fabric library, so variants use the client's real fabrics.</li>
-      <li>Each SKU is saved as its own project, instead of being lost in a long chat history.</li>
-    </ul></div>
+  <div class="band"><div class="wrap">
+    <p class="key" style="margin:0">Stack: Gemini image and text models, Python, FastAPI, React, TypeScript, SQLite, Docker</p>
   </div></div>
-  <div class="band" style="background:var(--panel)"><div class="wrap">
-    <p class="key" style="margin:0">Stack: Gemini image generation, region drawing interface, prompt builder, fabric library, per-SKU projects</p>
-  </div></div>
-  <div class="band"><div class="wrap pager"><a href="/chargebacks/">← Previous: Chargeback dispute automation</a><a href="/warehouse/">Next: Warehouse automation →</a></div></div>
+  <div class="band"><div class="wrap pager"><a href="/chargebacks/">← Previous: Payment dispute automation</a><a href="/warehouse/">Next: Warehouse automation →</a></div></div>
 </section></main>
 <footer class="band"><div class="wrap">
-  <span>Vamshi Kodipaka · Forward Deployed Engineer · Bengaluru</span>
+  <span>Vamshi Kodipaka · AI and Automation Engineer · Bengaluru</span>
   <span><a href="mailto:vamshi.kodipaka01@gmail.com">vamshi.kodipaka01@gmail.com</a> · <a href="https://github.com/vamshi-ka">GitHub</a></span>
 </div></footer>
+<script src="/nav.js"></script>
+<script src="/demo.js"></script>
+<script>
+document.querySelectorAll("#demo-sku .slot").forEach(function (el) {
+  el.style.backgroundImage = "none";
+  new MutationObserver(function () {
+    el.style.backgroundImage = el.classList.contains("on") ? "url(/img/sku/" + (el.dataset.bg === "lace" ? "lace.jpg" : "fab-print.png") + ")" : "none";
+  }).observe(el, {attributes: true, attributeFilter: ["class"]});
+});
+demo("#demo-sku", [
+  {say: "The catalogue team wants this outfit in a new fabric, without a photoshoot. Mark what should change: <b>click the top.</b>", hot: ".x-top"},
+  {say: "<b>Now click the skirt.</b>", hot: ".x-skirt"},
+  {say: "<b>And the lace panel at the neck.</b>", hot: ".x-lace"},
+  {say: "Three parts marked. Choose the new fabric from the client's own library: <b>click the maroon print.</b>", hot: ".x-fab"},
+  {say: "The tool now writes the long, exact prompt from those clicks. <b>Click Generate.</b>", hot: ".x-gen", work: ["Turning each marked part into a coloured overlay", "Writing the prompt: part, label and fabric, in order", "Sending it to the image model", "Receiving the new image"]},
+  {say: "<b>Same garment, model and pose, in the new fabric.</b> Nobody wrote a prompt."}
+]);
+</script>
 </body>
 </html>
