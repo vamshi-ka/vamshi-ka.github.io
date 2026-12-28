@@ -369,3 +369,7 @@ html{scroll-behavior:smooth}
 nav{padding-inline:max(5vw,16px)}
 nav .wrap{padding:12px 0}
 .hero .pitch{max-width:40ch}
+/* mini app bar and background-work panel keep the same dark bar in light and dark mode */
+.d-top{background:var(--onfield);color:var(--bg-light)}
+.d-top button{color:var(--bg-light)}
+.d-busy ol{background:var(--onfield);color:var(--bg-light)}
